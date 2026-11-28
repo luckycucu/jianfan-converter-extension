@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../ui/ui.css">
+<title>简繁小译</title>
+</head>
+<body data-skin="b" data-theme="light">
+
+<!-- ① 弹窗：点击扩展图标 -->
+<div class="view" id="viewPopup">
+  <header class="p-head">
+    <span class="brand">
+      <img class="logo" src="../../examples/logo/d5.svg" alt="">
+      <b class="bname">简繁小译</b>
+    </span>
+    <nav class="hacts">
+      <button class="hbtn" id="btnOpenPage" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.8 3.4 2.8 14.6 0 18M12 3c-2.8 3.4-2.8 14.6 0 18"/></svg><span data-i18n="openPage">翻译网页</span></button>
+      <button class="hbtn icon" id="btnOpenSettings" type="button" data-i18n-title="settings"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+      <button class="hbtn icon" id="btnOpenWindow" type="button" data-i18n-title="openWindow"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="12" height="10" rx="2"/><rect x="9" y="10" width="12" height="10" rx="2"/></svg></button>
+    </nav>
+  </header>
+  <div class="p-body">
+    <div class="conv">
+      <!-- ① 输入卡片 -->
+      <div class="pane in-pane" id="inPane">
+        <textarea id="inTxt" spellcheck="false" data-i18n-ph="inPh" placeholder=""></textarea>
+        <button class="clearbtn" id="btnClear" type="button" data-i18n-title="clear"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></button>
+        <div class="pane-acts">
+          <span class="langsel">
+            <select id="popupLangSel">
+              <option value="cn" data-i18n="langNameCn">简体中文</option>
+              <option value="tw" data-i18n="langNameTw">繁体中文(台)</option>
+              <option value="hk" data-i18n="langNameHk">繁体中文(港)</option>
+            </select>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+          <button class="gobtn" id="btnGo" type="button" data-i18n-title="convert">
+            <svg class="i mag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(.5 0)"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></g></svg>
+            <svg class="i spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3a9 9 0 1 1-8.6 6.4"/></svg>
+          </button>
+        </div>
+      </div>
+      <!-- ② 结果卡片：翻译完成后才显示 -->
+      <div class="pane out-pane" id="outCard" hidden>
+        <div class="out-head">
+          <span class="rlang" id="outLangName">简体中文</span>
+          <button class="btn-ghost sm" id="btnCopy" type="button" data-i18n-title="copy"><svg class="i cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(1 1)"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></g></svg><svg class="i ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(0 .5)"><path d="M20 6 9 17l-5-5"/></g></svg></button>
+        </div>
+        <textarea id="outTxt" spellcheck="false" placeholder="" readonly></textarea>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ② 翻译网页 -->
+<div class="view" id="viewPage">
+  <header class="p-head">
+    <span class="brand">
+      <button class="hbtn back" id="btnBack1" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg></button>
+      <b class="bname" data-i18n="pageTitle">翻译网页</b>
+    </span>
+    <nav class="hacts">
+      <button class="hbtn icon" id="btnOpenSettings2" type="button" data-i18n-title="settings"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+    </nav>
+  </header>
+  <div class="p-body">
+    <div class="group master">
+      <div class="mtxt">
+        <b data-i18n="pageMaster">启用本页翻译</b>
+        <small data-i18n="pageMasterHint">默认不翻译网页；开启后自动转换本页文字</small>
+      </div>
+      <label class="switch"><input type="checkbox" id="pageMaster"><span></span></label>
+    </div>
+
+    <div class="group">
+      <div class="sitecard" id="siteCard">
+        <div class="siterow">
+          <span class="fav"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.8 3.4 2.8 14.6 0 18M12 3c-2.8 3.4-2.8 14.6 0 18"/></svg></span>
+          <b class="dom" id="siteDom">…</b>
+          <span class="badge off" id="siteBadge" data-i18n="notOn">未启用</span>
+        </div>
+        <small class="hint" id="siteHint" data-i18n="siteHint">打开上方开关，即可转换本页文字</small>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="glabel" data-i18n="dirTitle">转换方向</div>
+      <div class="seg dirseg" id="pageDirSeg">
+        <button type="button" data-v="cn" data-i18n="tgtCn">简体</button>
+        <button type="button" data-v="tw" data-i18n="tgtTw">繁体(台)</button>
+        <button type="button" data-v="hk" data-i18n="tgtHk">繁体(港)</button>
+      </div>
+    </div>
+
+    <div class="group master">
+      <div class="mtxt">
+        <span class="reg" data-i18n="allSwitch">开启全部站点默认翻译</span>
+      </div>
+      <label class="switch"><input type="checkbox" id="allSwitch"><span></span></label>
+    </div>
+
+    <div class="group master">
+      <div class="mtxt">
+        <span class="reg" data-i18n="skipCode">代码与输入区保持原文</span>
+      </div>
+      <label class="switch"><input type="checkbox" id="optSkipCode"><span></span></label>
+    </div>
+  </div>
+</div>
+
+<!-- ③ 设置 -->
+<div class="view" id="viewSettings">
+  <header class="p-head">
+    <span class="brand">
+      <button class="hbtn back" id="btnBack2" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg></button>
+      <b class="bname" data-i18n="settingsTitle">设置</b>
+    </span>
+    <nav class="hacts">
+      <button class="hbtn" id="btnOpenPage2" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.8 3.4 2.8 14.6 0 18M12 3c-2.8 3.4-2.8 14.6 0 18"/></svg><span data-i18n="openPage">翻译网页</span></button>
+    </nav>
+  </header>
+  <div class="p-body">
+    <div class="sgroup">
+      <h3 class="glabel" data-i18n="uiGroup">界面设置</h3>
+      <div class="srow between">
+        <div class="slabel" data-i18n="skinLabel">皮肤</div>
+        <span class="langsel">
+          <select id="skinSel">
+            <option value="a" data-i18n="skinA">雅印</option>
+            <option value="b" data-i18n="skinB">清简</option>
+            <option value="c" data-i18n="skinC">墨玉</option>
+          </select>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </span>
+      </div>
+      <div class="srow between">
+        <div class="slabel" data-i18n="themeLabel">界面主题</div>
+        <span class="langsel">
+          <select id="uiThemeSel">
+            <option value="light" data-i18n="thLight">浅色</option>
+            <option value="dark" data-i18n="thDark">深色</option>
+            <option value="auto" data-i18n="thAuto">跟随主题</option>
+          </select>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </span>
+      </div>
+      <div class="srow between">
+        <div class="slabel" data-i18n="langLabel">界面语言</div>
+        <span class="langsel">
+          <select id="uiLangSel">
+            <option value="zh-Hans" data-i18n="langHans">简体中文</option>
+            <option value="zh-Hant" data-i18n="langHant">繁體中文</option>
+            <option value="en">English</option>
+          </select>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </span>
+      </div>
+      <div class="srow">
+        <div class="slabel"><span data-i18n="fsLabel">界面字体大小</span> <span class="valchip" id="fsVal">13 px</span></div>
+        <input type="range" id="fsRange" min="8" max="28" step="1" value="13">
+        <div class="rscale"><span>8</span><span>28</span></div>
+      </div>
+    </div>
+
+    <div class="sgroup">
+      <h3 class="glabel" data-i18n="trGroup">翻译设置</h3>
+      <div class="srow between">
+        <div class="slabel" data-i18n="targetLabel">默认转换语言</div>
+        <span class="langsel">
+          <select id="targetSel">
+            <option value="cn" data-i18n="tgtCn">简体</option>
+            <option value="tw" data-i18n="tgtTw">繁体(台)</option>
+            <option value="hk" data-i18n="tgtHk">繁体(港)</option>
+          </select>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </span>
+      </div>
+      <div class="srow between">
+        <div class="mtxt"><b data-i18n="autoConvert">自动翻译</b></div>
+        <label class="switch"><input type="checkbox" id="autoConvert"><span></span></label>
+      </div>
+      <div class="srow between">
+        <div class="mtxt"><b data-i18n="autoCopy">自动复制</b></div>
+        <label class="switch"><input type="checkbox" id="autoCopy"><span></span></label>
+      </div>
+      <div class="srow">
+        <div class="slabel"><span data-i18n="blacklistLabel">全局翻译黑名单</span> <small class="hint" data-i18n="blacklistHint">名单内网页不翻译，一行一个</small></div>
+        <textarea class="selbox tall" id="blacklist" spellcheck="false" data-i18n-ph="blacklistPh" placeholder="例如：&#10;mail.example.com&#10;docs.example.org"></textarea>
+      </div>
+    </div>
+
+    <div class="sgroup">
+      <h3 class="glabel" data-i18n="aboutGroup">关于</h3>
+      <div class="aboutcard">
+        <img class="logo big" src="../../examples/logo/d5.svg" alt="">
+        <div class="at"><b>简繁小译</b><small data-i18n="appSub">简体繁体离线互转 · 离线词库</small></div>
+      </div>
+      <div class="kv"><span data-i18n="author">作者</span><b class="ph" data-i18n="authorVal">（占位）作者名称</b></div>
+      <div class="kv"><span data-i18n="verLabel">版本</span><b id="verVal">v1.0.0</b></div>
+      <div class="kv"><span data-i18n="depLabel">依赖</span><a class="ph" id="depLink" href="https://www.npmjs.com/package/opencc-js" target="_blank" rel="noopener noreferrer">opencc-js</a></div>
+      <div class="kv"><span data-i18n="repoLabel">开源地址</span><a class="ph" id="repoLink" href="https://github.com/luckycucu/jianfan-converter-extension" target="_blank" rel="noopener noreferrer" data-i18n="repoVal">github.com/luckycucu/jianfan-converter-extension</a></div>
+      <div class="kv"><span data-i18n="rateLabel">去商店评分</span><b class="ph star"><svg class="i" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.9-5.2 2.9 1-5.9L3.5 9.4l5.9-.8z"/></svg></b></div>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="popup.js"></script>
+</body>
+</html>
