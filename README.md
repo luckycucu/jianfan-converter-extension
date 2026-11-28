@@ -1,7 +1,7 @@
 # 简繁小译 · 简体繁体离线互转
 
 <p align="center">
-  <img src="examples/logo/d5.svg" width="72" alt="简繁小译 logo">
+  <img src="assets\icons\icon128.png" width="72" alt="简繁小译 logo">
 </p>
 
 Chrome / Edge（Manifest V3）浏览器扩展：离线简繁转换弹窗 + 可选的整页翻译（默认关闭）。
